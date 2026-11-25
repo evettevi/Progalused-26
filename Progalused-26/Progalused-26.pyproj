@@ -26,6 +26,7 @@
   <ItemGroup>
     <Compile Include="module1.py" />
     <Compile Include="module2.py" />
+    <Compile Include="module3.py" />
     <Compile Include="Progalused_26.py" />
     <Compile Include="too12.py" />
   </ItemGroup>
