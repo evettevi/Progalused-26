@@ -37,4 +37,4 @@ while True:
     else:
         print("Viga: valik peab olema 1-4")
 
-   123
+   
