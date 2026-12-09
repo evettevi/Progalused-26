@@ -1,0 +1,75 @@
+from random import *
+import msvcrt
+
+
+# 1. KIVI, PABER, KÄÄRID ( sisalik ja spock)
+
+print("Tere tulemast mängu!")
+reziim = input("1 või 2 mängijat? (1/2): ")
+lisa = input("Kas lisame sisaliku ja Spocki? (jah/ei): ").lower()
+
+if lisa == "jah":
+    margid = ["kivi", "paber", "käärid", "sisalik", "spock"]
+else:
+    margid = ["kivi", "paber", "käärid"]
+
+mangijad = [input("Mängija 1 nimi: "), "Robot"]
+punktid = [0, 0]
+
+if reziim == "2":
+    mangijad[1] = input("Mängija 2 nimi: ")
+
+while punktid[0] < 3 and punktid[1] < 3:
+    print("\nkivi... paber... käärid... üks... kaks... kolm!")
+    print("Valikud:", margid)
+    
+    # 1. mängija valik (kahekesi mängides tärnidega)
+    if reziim == "2":
+        print(f"{mangijad[0]} valib: ", end="", flush=True)
+        v1 = ""
+        while True:
+            taht = msvcrt.getwch() # loeb ühe klahvivajutuse korraga
+            if taht == "\r": # Enter
+                print()
+                break
+            v1 += taht
+            print("*", end="", flush=True)  # prindib tähe asemel tärni
+        v1 = v1.lower()
+    else:
+        v1 = input(f"{mangijad[0]} valib: ").lower()
+
+    if v1 == "lõpeta":
+        break
+    if v1 not in margid:
+        print("Vale valik!")
+        continue
+
+    # 2. mängija või robot
+    if reziim == "2":
+        v2 = input(f"{mangijad[1]} valib: ").lower()
+        if v2 == "lõpeta":
+            break
+        if v2 not in margid:
+            print("Vale valik!")
+            continue
+    else:
+        v2 = choice(margid)
+        print("Robot valis:", v2)
+
+    # võitja kontroll
+    if v1 == v2:
+        print("Viik! Uuesti.")
+    elif (v1 == "kivi" and (v2 == "käärid" or v2 == "sisalik")) or \
+         (v1 == "käärid" and (v2 == "paber" or v2 == "sisalik")) or \
+         (v1 == "paber" and (v2 == "kivi" or v2 == "spock")) or \
+         (v1 == "sisalik" and (v2 == "spock" or v2 == "paber")) or \
+         (v1 == "spock" and (v2 == "käärid" or v2 == "kivi")):
+        punktid[0] += 1
+        print(mangijad[0], "võitis vooru!")
+    else:
+        punktid[1] += 1
+        print(mangijad[1], "võitis vooru!")
+
+    print(f"Seis: {mangijad[0]} {punktid[0]} – {mangijad[1]} {punktid[1]}")
+
+print("Mäng läbi! Lõppseis:", mangijad, punktid)
