@@ -1,0 +1,84 @@
+
+from random import choice
+
+
+print("Tere tulemast mängu!")
+
+reziim = input("Kas mängid üksi või kahekesi? (1/2): ")
+
+lisa = input("Kas lisame sisaliku ja Spocki? (jah/ei): ").lower()
+
+if lisa == "jah":
+    margid = ["kivi", "paber", "käärid", "sisalik", "spock"]
+else:
+   
+    margid = ["kivi", "paber", "käärid"]
+
+
+mangija1 = input("Mängija 1 nimi: ")
+
+if reziim == "2":
+    mangija2 = input("Mängija 2 nimi: ")
+else:
+ 
+    mangija2 = "Robot"
+
+
+punktid1 = 0
+punktid2 = 0
+
+
+while punktid1 < 3 and punktid2 < 3:
+
+    print("\nKivi, paber, käärid!")
+    print("Valikud:", margid)
+
+  
+    v1 = input(mangija1 + ", tee oma valik: ").lower()
+
+    
+    if v1 == "lõpeta":
+        break
+   
+    if v1 not in margid:
+        print("Vale valik!")
+        continue
+   
+    if reziim == "2":
+        v2 = input(mangija2 + ", tee oma valik: ").lower()
+       
+        if v2 == "lõpeta":
+            break
+        
+        if v2 not in margid:
+            print("Vale valik!")
+            continue
+    else:
+        
+        v2 = choice(margid)
+        print("Robot valis:", v2)
+  
+    if v1 == v2:
+        print("Viik!")
+
+    # Kontrollime, kas esimene mängija võitis
+    elif (v1 == "kivi" and v2 in ["käärid", "sisalik"]) or \
+         (v1 == "käärid" and v2 in ["paber", "sisalik"]) or \
+         (v1 == "paber" and v2 in ["kivi", "spock"]) or \
+         (v1 == "sisalik" and v2 in ["spock", "paber"]) or \
+         (v1 == "spock" and v2 in ["käärid", "kivi"]):
+      
+        print(mangija1, "võitis vooru!")
+        punktid1 += 1
+
+    else:
+       
+        print(mangija2, "võitis vooru!")
+        punktid2 += 1
+
+    print("Seis:", mangija1, punktid1, "-", mangija2, punktid2)
+
+
+
+print("\nMäng läbi!")
+print("Lõppseis:", mangija1, punktid1, "-", mangija2, punktid2)
