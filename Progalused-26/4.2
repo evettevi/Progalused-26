@@ -80,5 +80,160 @@ while punktid1 < 3 and punktid2 < 3:
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 print("\nMäng läbi!")
 print("Lõppseis:", mangija1, punktid1, "-", mangija2, punktid2)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+from minu_oma_moodul import*
+
+# tervita() funktsioonid väljakutse
+nimi="Maia"
+tervita(nimi)
+tervita("Kati")
+tervita(unput("Sisesta oma nimi: "))
+
+# korruta() funktsiooni väljakutse
+tulemus=korruta(5, 3)
+while True:
+    try:
+        arv1=int(input("Arv 1: "))
+        arv2=int(input("Arv 2: "))
+        break
+    except ValueError:
+        print("Viga")
+
+tulemus=korruta(arv1,arv2)
+print(tulemus)
+
+# pindala_ümbermõõt() kasutamine
+
+l=float(input("Laius: "))
+p=float(input("Pikkus: "))
+S,P=pindala_ümbermõõt(p,l)
+print("Pindala on {S}")
+print(f"Ümbermõõt on {P}")
+
+
+# tervita_valitud_keeles() funktsiooni väljakutse
+tervita_valitud_keeles(nimi)  #tervitan vaikimisi eesti keeles
+tervita_valitud_keeles(nimi, "en")
+tervita_valitud_keeles(nimi, "fr")
+
+
+# palga_arvutus() funktsiooni väljakutse
+tunnid=flaot(input("Töötanud tunnid: "))
+palk=palga_arvutus(tunnid)
+print(f"Töötaja palk on: {palk} eurot")
+#tulumaks_arvutus() funktsiooni väljakutse
+tulumaks=tulumaks_arvutus()
+print(f"Töötaja tulumaks on: {tulumaks} eurot")
+
+
+#leonda() funktsiooni väljakutse
+leonda(10)
+
+
+
+
+
+
+
+
+def tervita(nimi: str):
+    print(f"Tere, {nimi}!")
+
+def korruta(a: int, b: int) -> int:
+    """
+    Tagastab kahe arvu korrutise.
+    a: int - esimene arv
+    b: int - teine arv
+    """
+    return a * b
+
+def pindala_ümbermõõt(pikkus: float, laius: float) -> float:
+    """
+    Tagastab ristküliku pindala ja ümbermõõdu.
+    pikkus: float - ristküliku pikkus
+    laius: float - ristküliku laius
+    """
+    S=pikkus * lais
+    P=2*(pikkus + laius)
+    return S, P
+
+def tervita_valitudkeeles(nimi: str, keel="et"):
+    """
+    Tervitab kasutajat valitud keeles.
+    nimi: str - kasutaja nimi
+    keel: str - valitud keel (et, en, fr)
+    """
+    if keel == "et":
+        print(f"Tere, {nimi}!")
+    elif keel == "en":
+        print(f"Hello, {nimi}!")
+    elif keel == "fr":
+        print(f"Bonjour, {nimi}!")
+    else 
+        print(f"Tere, {nimi!} (keel pole toetatud)")
+
+
+        
+def palka_arvutus(tunnitasu: float) -> float:
+    """
+    Arvutab töötaja palga.
+    tunnid: float - töötatud tunnid
+    tunnitasu: float - töötasu tunnis
+    """
+    tunnitasu = 10.0 # nt 10 eurot tunnis, lokaalne väärtus
+    return tunnid * tunnitasu
+
+def tulumaks_arvutus() -> float:
+    """
+    arvutab tulumaksu.
+    palk: float - töötaja palk
+    tulumaksumäär: float - tulumaksumäär protsentides
+    """
+
+    palk =palka_arvutus(40)  # nt töötaja palk 40 töötunni eest
+    tulumaksumäär = 0.2 #nt 20%
+    return palk * 0.2
+
+def loenda(n):
+    """ Loendab 10 kuni 1 ja kuvab ekraanile Start! """
+    if n==0:
+        print("Start!")
+        return
+    print(n)
+    loenda(n-1)
